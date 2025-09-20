@@ -136,49 +136,64 @@
     </div>
 
     <script>
-        function updateTickets(){
-            var xhr=new XMLHttpRequest();   // Creamos un objeto para peticiones AJAX
-            xhr.open('GET', 'getTickets.php', true);    //Create a GET in getTickets.php
-            xhr.onload=function(){
-                if(xhr.status===200){   //If it is True, replace the content of the table
-                    var ticketsTable=document.getElementById('tickets');
-                    var tbody=ticketsTable.getElementsByTagName('Tbody')[0];
-                    tbody.innerHTML=xhr.responseText;   // Insert a response(HTML)
-                }
-                else{
-                    console.error('Error al obtener los datos de los tickets');
+        function updateTickets() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'getTicket.php', true); // 👈 Send ID here
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    var ticketsTable = document.getElementById('tickets');
+
+                    if (ticketsTable) {
+                        var tbody = ticketsTable.getElementsByTagName('tbody')[0];
+                        if (tbody) {
+                            tbody.innerHTML = xhr.responseText;
+                        } else {
+                            console.error("No <tbody> found inside the table with id='tickets'.");
+                        }
+                    } else {
+                        console.error("No table found with id='tickets'.");
+                    }
+                } else {
+                    console.error('Error fetching ticket data. Status: ' + xhr.status);
+                    console.error('Response: ' + xhr.responseText);
                 }
             };
-            xhr.send(); // Send it to the server
+
+            xhr.onerror = function () {
+                console.error('Network error while trying to fetch data.');
+            };
+
+            xhr.send();
         }
-        setInterval(updateTickets, 5000);  // Updated it every 3s
+
         updateTickets();
-        function openModalEdit(id){
-            var modal= document.getElementById('editModal');
-            var itcketIdInput= document.getElementById('ticketId');
-            ticketIdInput.value= id;
-            var xhr=new XMLHttpRequest();
-            xhr.open('GET', 'obtener_tickets.php?id=' +id, true);
-            xhr.onload=function(){
-                if(xhr.status===200){
-                    var ticket= JSON.parse(xhr.responseText);
-                    var statusSelect= document.getElementById('status');
-                    statusSelect= ticket.status;
-                    var inventoryInput= document.getElementById('inventory');
-                    inventoryInput= ticket.inventory;
-                    var solutionTextArea= document.getElementById('solution');
-                    var modal= bootstrap.Modal.getInstance(document.getElementById('editModal'));
+
+        function openEditModal(id) {
+            const ticketIdInput = document.getElementById('ticketId');
+            ticketIdInput.value = id;
+ 
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'getTickets.php?id=' + id, true);
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const ticket = JSON.parse(xhr.responseText);
+                    document.getElementById('status').value = ticket.status;
+                    document.getElementById('inventory').value = ticket.inventory;
+                    document.getElementById('solution').value = ticket.solution;
+ 
+                    const modal = new bootstrap.Modal(document.getElementById('editModal'));
                     modal.show();
-                }
-                else{
-                    console.error('Error in getting the ticket.');
+                } else {
+                    console.error('Error al obtener el ticket');
                 }
             };
-            xhr.onerror= function(){
-                console.error('Error in AJAX request to get the ticket.');
+            xhr.onerror = function () {
+                console.error('Error en la solicitud AJAX');
             };
             xhr.send();
-        };
+        }
+
         function save(){
             var ticketIdInput= document.getElementById('ticketId');
             var id= ticketIdInput.value;
