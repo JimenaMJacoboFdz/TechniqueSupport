@@ -19,7 +19,7 @@
         ];
 
         if($typeUser==="support"){
-            header(header: "Location: pendingTickets.php");
+            header(header: "Location: pendingTicketsSop.php");
         }
         else{
             if($typeUser==="user"){
@@ -27,7 +27,7 @@
             }
             else{
                 if($typeUser==="admin"){
-                header(header: "Location: newAdminTickets.php");
+                header(header: "Location: pendingTickets.php");
                 }
             }
         }

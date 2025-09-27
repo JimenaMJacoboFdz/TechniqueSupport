@@ -28,8 +28,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <title>Pending Tickets</title>
+    <style>
+            body{
+                padding-top: 70px;
+            }
+            .container.form-register{
+                max-width: 400px;
+                matgin: 0 auto;
+            }
+            .navbar-nav .nav-link {
+                color: black;
+                opacity: 1;
+                position: relative;
+                transition: opacity 0.2s ease;
+                text-decoration: none;
+            }
+            .navbar-nav .nav-link:before {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                bottom: -2px;
+                left: 0;
+                background-color: black;
+                visibility: hidden;
+                transform: scaleX(0);
+                transition: visibility 0s linear 0.2s ease;
+            }
+            .navbar-nav .nav-link:hover:before{
+                visibility: visible;
+                transform: scaleX(1);
+                transition-delay: 0s;
+            }
+    </style>
 </head>
 <body>
+    <?php
+    include('./menu.html');
+    ?>
     <div class="container-flui">
         <div class="card p-4">
             <h1 class="text-center mb-4" style="padding: 10px;">
